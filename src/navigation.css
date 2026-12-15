@@ -1,0 +1,36 @@
+/* Wide editorial navigation, using the existing BIONEX palette. */
+:root{--nav-height:84px;--announcement-height:36px;--header-height:calc(var(--nav-height) + var(--announcement-height));scroll-padding-top:calc(var(--header-height) + 16px)}
+:root[data-announcement='hidden']{--announcement-height:0px}
+.header{height:var(--header-height);padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border:0;background:var(--paper);box-shadow:0 1px 0 #d9d1c966}
+.announcement{position:relative;flex:none;height:var(--announcement-height);display:flex;align-items:center;justify-content:center;padding:0 48px;background:#115b62;color:#fff}
+.announcement>p{display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;font-weight:450;line-height:1.4;text-align:center}
+.announcement a{display:inline-flex;align-items:center;gap:5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.announcement a>svg{width:14px;height:14px}
+.announcement-close{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center;background:none;color:inherit;font-size:25px;line-height:1}
+.announcement-close:hover{background:#ffffff14;border-radius:4px}
+.announcement-mobile,.announcement-link-mobile{display:none}
+.header-row{height:var(--nav-height);flex:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:38px;width:100%;max-width:1680px;margin:auto;padding:0 42px}
+.header .brand{gap:11px;font-size:29px;letter-spacing:-1.2px}
+.header .brand-mark{width:50px;height:54px}
+.desktop-nav{height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(20px,2.3vw,38px);white-space:nowrap}
+.desktop-nav>a{height:100%;display:flex;align-items:center;position:relative;font-size:14px;font-weight:550;letter-spacing:-.2px}
+.desktop-nav>a::after{content:'';position:absolute;left:0;right:0;bottom:21px;height:2px;background:#14656a;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.desktop-nav>a:hover::after,.desktop-nav>a:focus-visible::after{transform:scaleX(1)}
+.header-actions{height:auto;gap:18px}
+.header-actions>.magnetic-zone{margin:0}
+.header .header-cta{margin:0;padding:13px 19px;border-radius:5px;min-height:43px;font-size:14px;gap:15px;background:#115b62;border-color:#115b62;white-space:nowrap}
+.header .header-cta:hover{background:#0b454b}
+.header .header-cta>svg{width:16px;height:16px}
+.header .icon-button{height:44px;width:44px;min-width:44px;border:0}
+.header .search-toggle>svg{width:22px;height:22px}
+.header .menu-toggle{display:none}
+.main-menu{top:var(--header-height)}
+.hero{padding-top:calc(var(--header-height) + 26px)}
+.hero-film{top:var(--header-height)}
+.connection-gallery{scroll-margin-top:0}
+.story-art-wrap{top:var(--header-height);height:calc(100svh - var(--header-height))}
+.story-chapters{margin-top:calc(-100svh + var(--header-height))}
+@media(min-width:801px){.gallery-wrap{height:calc(100svh - var(--header-height))}}
+@media(max-width:1100px){:root{--nav-height:72px}.header-row{grid-template-columns:auto auto;justify-content:space-between;gap:20px;padding:0 5%}.desktop-nav{display:none}.header .menu-toggle{display:flex}.header .brand{font-size:27px;gap:9px}.header .brand-mark{width:45px;height:48px}.header-actions{gap:10px}.header .header-cta{font-size:12px;padding:11px 16px}}
+@media(max-width:540px){:root{--nav-height:64px;--announcement-height:34px}.announcement{padding:0 35px 0 10px}.announcement>p{gap:7px;font-size:10px}.announcement-message,.announcement-link-desktop{display:none}.announcement-mobile,.announcement-link-mobile{display:inline}.announcement a{gap:3px}.announcement a>svg{width:11px;height:11px}.announcement-close{right:3px;width:28px;height:28px;font-size:22px}.header-row{padding:0 4%;gap:8px}.header .brand{font-size:23px;gap:6px}.header .brand-mark{width:34px;height:40px}.header-actions{gap:3px}.header .icon-button{width:36px;min-width:36px;height:40px}.header .search-toggle>svg{width:19px;height:19px}.header .header-cta{font-size:11px;padding:8px 11px;min-height:34px;gap:7px}.header .header-cta>svg{display:none}.header .menu-toggle span{width:18px}}
+@media(prefers-reduced-motion:reduce){.desktop-nav>a::after{transition:none}}

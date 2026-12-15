@@ -1,0 +1,16 @@
+.hero-film{position:absolute;inset:65px 0 0;overflow:hidden;pointer-events:none;background:url('/video/healthcare-research-poster.jpg') 45% 50%/cover no-repeat;opacity:.52;filter:saturate(.4) sepia(.08);mask-image:linear-gradient(180deg,transparent,black 7%,black 85%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 7%,black 85%,transparent)}
+.hero-background-video{display:block;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+.hero-film::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#faf3eb66,transparent 66%)}
+.hero .hero-science{opacity:.45}
+.hero .scroll-cue{z-index:2}
+@media(max-width:540px){.hero-film{inset:62px 0 0;background-position:38% 50%;opacity:.42}.hero-background-video{object-position:38% 50%}.hero .hero-science{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.hero-film{opacity:.42}}
+
+/* A second, distinct film supports the connection statement. */
+.vision-intro{position:relative;isolation:isolate;overflow:hidden}
+.vision-film{position:absolute;inset:0;z-index:0;pointer-events:none;background:url('/video/connected-care-poster.jpg') 50% 45%/cover no-repeat;opacity:.5;filter:saturate(.55);mask-image:linear-gradient(180deg,transparent,black 10%,black 88%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 10%,black 88%,transparent)}
+.vision-background-video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.vision-film::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#faf3eb52,transparent 78%)}
+.vision-intro>p{position:relative;z-index:1;text-shadow:0 1px 12px #faf3eb33}
+.vision-intro>p>span{color:#5d5954}
+@media(max-width:540px){.vision-film{opacity:.43;background-position:50% 45%}.vision-background-video{object-position:50% 45%}}

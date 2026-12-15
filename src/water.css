@@ -1,0 +1,16 @@
+/* A transparent water layer. All original page and section colors stay intact. */
+.underwater{--water-depth:0;isolation:isolate;position:relative}
+.water-filter-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.water-environment{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none}
+.water-refraction{position:absolute;inset:-4px;backdrop-filter:url(#bionex-liquid-refraction)}
+.underwater[data-background-video-visible='true'] .water-refraction{backdrop-filter:none}
+.water-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+[data-water='fallback'] .water-canvas{display:none}
+.water-haze{position:absolute;inset:0;background:radial-gradient(ellipse at 30% -10%,#ffffff05,transparent 60%)}
+.water-toggle{position:fixed;right:20px;bottom:18px;z-index:85;display:flex;align-items:center;gap:8px;border:1px solid #d9d1c9;background:#faf3ebed;backdrop-filter:blur(10px);border-radius:30px;padding:10px 14px;color:#68615b;box-shadow:0 3px 20px #29202408;font-size:10px;line-height:1.4;transition:background .2s}
+.water-toggle:hover{background:#fffaf4}
+.water-toggle svg{width:17px;height:17px}
+.underwater .footer{padding-bottom:84px}
+@media(max-width:800px){.water-refraction{backdrop-filter:none}}
+@media(max-width:540px){.water-toggle{right:12px;bottom:12px;padding:8px 11px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.water-toggle{display:none}.water-refraction{backdrop-filter:none}}
