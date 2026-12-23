@@ -9,13 +9,13 @@ export const teams = [
   { id: 'product', name: 'Product' },
 ];
 
-// Fill in `location` (for example 'Remote' or a city) and it replaces "Location to be confirmed".
+// `location` is shown under each role title. Leave it empty to show "Location to be confirmed".
 export const roles = [
   {
     id: 'software-engineer-frontend',
     team: 'software',
     title: 'Software Engineer, Frontend',
-    location: '',
+    location: 'Remote, India',
     summary: 'Build the screens people use to read their blood reports and follow their results over time.',
     work: [
       'Build the health overview, results and trend views in Hemolens.',
@@ -28,7 +28,7 @@ export const roles = [
     id: 'software-engineer-backend',
     team: 'software',
     title: 'Software Engineer, Backend',
-    location: '',
+    location: 'Remote, India',
     summary: 'Build the services that receive a report, read it reliably and keep it private.',
     work: [
       'Improve how we extract and parse markers from PDFs and photos.',
@@ -41,7 +41,7 @@ export const roles = [
     id: 'software-engineer-full-stack',
     team: 'software',
     title: 'Software Engineer, Full Stack',
-    location: '',
+    location: 'Remote, India',
     summary: 'Take features from first idea to release across Hemolens and the rest of the BIONEX platform.',
     work: [
       'Ship complete features, from the data model to the interface.',
@@ -54,7 +54,7 @@ export const roles = [
     id: 'ml-engineer-medical-imaging',
     team: 'machine-learning',
     title: 'Machine Learning Engineer, Medical Imaging',
-    location: '',
+    location: 'Remote, India',
     summary: 'Research models for X-ray, CT and MRI, and show clearly what they looked at.',
     work: [
       'Train and test imaging models on public research datasets.',
@@ -67,7 +67,7 @@ export const roles = [
     id: 'ml-engineer-report-understanding',
     team: 'machine-learning',
     title: 'Machine Learning Engineer, Report Understanding',
-    location: '',
+    location: 'Remote, India',
     summary: 'Turn lab reports in many formats into accurate, structured results.',
     work: [
       'Improve recognition of markers, units and ranges across different labs.',
@@ -80,7 +80,7 @@ export const roles = [
     id: 'ml-engineer-evaluation',
     team: 'machine-learning',
     title: 'Machine Learning Engineer, Evaluation and Safety',
-    location: '',
+    location: 'Remote, India',
     summary: 'Decide how we know a model is good enough to show someone, and when it isn’t.',
     work: [
       'Build evaluation sets and automated checks for every model we use.',
@@ -93,7 +93,7 @@ export const roles = [
     id: 'ui-ux-designer',
     team: 'design',
     title: 'UI/UX Designer',
-    location: '',
+    location: 'Remote, India',
     summary: 'Make complicated health information easy to read for someone who’s worried about it.',
     work: [
       'Design how results, trends and scans are explained in Hemolens.',
@@ -106,7 +106,7 @@ export const roles = [
     id: 'product-manager',
     team: 'product',
     title: 'Product Manager',
-    location: '',
+    location: 'Remote, India',
     summary: 'Decide what Hemolens should do next, and turn the wider BIONEX vision into a clear plan.',
     work: [
       'Learn what people need before and after an appointment.',
