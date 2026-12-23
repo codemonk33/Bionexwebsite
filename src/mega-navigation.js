@@ -1,11 +1,28 @@
 import { arrow, audiences } from './data.js';
+import { offers } from './offer.js';
 import './mega-navigation.css';
 
 const communityLink = id => {
   const audience = audiences.find(item => item.id === id);
   return { title: audience.name, text: audience.title, href: '#ecosystem', audience: id };
 };
+const productLink = id => {
+  const offer = offers.find(item => item.id === id);
+  return { title: offer.name, text: offer.short, href: offer.href, external: true };
+};
 const panels = [
+  {
+    id: 'products', label: 'Products', eyebrow: 'WHAT WE OFFER',
+    title: 'Look closer at\nyour health.',
+    text: 'Hemolens explains blood reports today. Its imaging tools are for research and education.',
+    overview: 'See all products', href: '#products',
+    groups: [
+      { label: 'BLOOD REPORTS', links: [productLink('overview'), productLink('results')] },
+      { label: 'IMAGE ANALYSIS', links: [productLink('xray')] },
+      { label: 'IMAGING RESEARCH', links: [productLink('ct'), productLink('mri')] },
+    ],
+    footer: 'Hemolens is educational. It does not provide a diagnosis.',
+  },
   {
     id: 'vision', label: 'Our vision', eyebrow: 'THE BIONEX VISION',
     title: 'A healthier future.\nConnected.',
@@ -14,7 +31,7 @@ const panels = [
     groups: [
       { label: 'OUR PURPOSE', links: [{ title: 'Care, connected', text: 'Bring people, information, and care teams closer together.', href: '#vision' }] },
       { label: 'OUR APPROACH', links: [{ title: 'Intelligence with people in mind', text: 'Understand the role of AI in the future we’re building.', href: '#intelligence' }] },
-      { label: 'OUR AMBITION', links: [{ title: 'A more preventive future', text: 'Help people and care teams see the bigger picture.', href: '#perspectives' }] },
+      { label: 'OUR AMBITION', links: [{ title: 'A more preventive future', text: 'Help people and care teams see the bigger picture.', href: '#perspectives' }, { title: 'Careers', text: 'See our open roles.', href: '/careers.html' }] },
     ],
     footer: 'Better health begins with a better connection.',
   },
@@ -56,7 +73,7 @@ const panels = [
   },
 ];
 
-const renderLink = link => `<a class="mega-link" href="${link.href}"${link.audience ? ` data-mega-audience="${link.audience}"` : ''}${link.detail !== undefined ? ` data-mega-detail="${link.detail}"` : ''}><strong>${link.title}</strong><span>${link.text}</span></a>`;
+const renderLink = link => `<a class="mega-link" href="${link.href}"${link.external ? ' target="_blank" rel="noopener"' : ''}${link.audience ? ` data-mega-audience="${link.audience}"` : ''}${link.detail !== undefined ? ` data-mega-detail="${link.detail}"` : ''}><strong>${link.title}</strong><span>${link.text}</span></a>`;
 
 export function megaNavigationMarkup() {
   return `<nav class="desktop-nav" aria-label="Primary navigation">${panels.map(panel => `
@@ -69,7 +86,7 @@ export function megaNavigationMarkup() {
         </div>
         <div class="mega-bottom"><p>${panel.footer}</p><a href="#contact">Let’s build it together ${arrow}</a></div>
       </section>
-    </div>`).join('')}</nav>`;
+    </div>`).join('')}<a class="nav-page" href="/careers.html">Careers</a></nav>`;
 }
 
 export function initMegaNavigation(app, { onOpenChange, onAudience }) {

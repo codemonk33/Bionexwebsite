@@ -1,0 +1,126 @@
+/* Four products, one stack: isometric scenes in a shared grid. */
+.platform {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(8.333% - 1px), rgba(20, 20, 20, .035) calc(8.333% - 1px), rgba(20, 20, 20, .035) 8.333%);
+}
+.platform-heading { display: grid; grid-template-columns: 1.4fr 1fr; gap: 5vw; align-items: end; }
+.platform-heading p { max-width: 30em; color: var(--muted); font-size: clamp(19px, 1.45vw, 23px); text-wrap: pretty; }
+.platform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  padding: 1px;
+  margin-top: clamp(44px, 5vw, 90px);
+  background: var(--rule);
+}
+.platform-cell {
+  position: relative;
+  min-width: 0;
+  height: clamp(500px, 41vw, 680px);
+  overflow: hidden;
+  padding: clamp(22px, 2.1vw, 38px);
+  background: var(--paper);
+  transition: box-shadow .35s;
+}
+.platform-cell::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+.platform-cell header { display: flex; align-items: baseline; gap: 14px; }
+.platform-cell h3 { font-size: clamp(30px, 2.7vw, 46px); font-weight: 600; }
+.platform-role, .platform-status { font: 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.platform-role { color: var(--teal); }
+.platform-status { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.platform-status.is-live { color: var(--ink); }
+.platform-status.is-live::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: #e5344a; }
+.platform-scene {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(92%, 680px);
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  transform: translate(-50%, -42%);
+  transition: transform .75s cubic-bezier(.2, .8, .2, 1), opacity .7s;
+}
+.platform-cell.is-in .platform-scene { opacity: 1; transform: translate(-50%, -50%); }
+.platform-detail { position: absolute; inset: auto 0 0; padding: inherit; }
+.platform-detail > p { max-width: 34em; font-size: 18px; line-height: 1.5; color: #454641; text-wrap: pretty; }
+.platform-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.platform-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.platform-chips > * { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #b3b3ae; font: 13px var(--mono); transition: color .2s, border-color .2s; }
+.platform-chips > :hover { color: var(--teal); border-color: var(--teal); }
+.platform-link { display: grid; place-items: center; flex: none; width: 48px; height: 48px; color: white; background: var(--teal); }
+.platform-link svg { transition: transform .3s; }
+.platform-link:hover svg { transform: translateX(4px); }
+
+/* Drawing */
+.iso :is(polygon, polyline, ellipse) { stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.iso .floor { fill: #e8e5df; stroke: #c9c5bd; stroke-dasharray: 3 5; }
+.solid polygon { stroke: var(--ink); stroke-width: 1.3; transition: fill .45s, stroke .45s; }
+.solid .face-top { fill: #fff; }
+.solid .face-left { fill: #f4f2ed; }
+.solid .face-right { fill: #dedad2; }
+.solid.is-lit polygon { stroke: #1a2bd0; }
+.solid.is-lit .face-top { fill: #c6ccff; }
+.solid.is-lit .face-left { fill: #edeeff; }
+.solid.is-lit .face-right { fill: #a5aeff; }
+.solid.packet polygon { stroke: #1423ad; }
+.solid.packet .face-top { fill: #5a6aff; }
+.solid.packet .face-left { fill: #273cff; }
+.solid.packet .face-right { fill: #1829cf; }
+.iso polyline { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.iso .mark polyline { stroke: var(--teal); stroke-width: 2; }
+.iso .route { stroke: #96938c; stroke-dasharray: 1.2 2; }
+.iso .trend, .iso .trace { stroke: var(--teal); stroke-width: 2; }
+.iso .trend, .iso .trace, .iso .route { vector-effect: none; }
+.iso .tile { fill: #f4f2ed; stroke: #96938c; transition: fill .3s, stroke .3s; }
+.iso .tile.is-lit { fill: #c6ccff; stroke: var(--teal); }
+.iso .dot { fill: var(--teal); }
+.iso .ring { fill: none; stroke: var(--teal); stroke-width: 1.6; }
+.iso .orbit { fill: none; stroke: #b8b4ac; }
+.iso .label { fill: #454641; font: 9px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+
+/* Hemolens keeps its own red. */
+[data-product='hemolens'] .platform-scene { --teal: #e5344a; }
+[data-product='hemolens'] .solid.is-lit polygon { stroke: #b3182d; }
+[data-product='hemolens'] .solid.is-lit .face-top { fill: #ffc9cf; }
+[data-product='hemolens'] .solid.is-lit .face-left { fill: #ffeef0; }
+[data-product='hemolens'] .solid.is-lit .face-right { fill: #ff9ca8; }
+[data-product='hemolens'] .tile.is-lit { fill: #ffc9cf; }
+
+/* With a mouse, the scene rests center stage and lifts to make room for the detail. */
+@media (hover: hover) and (min-width: 761px) {
+  .platform-detail { opacity: 0; transform: translateY(22px); transition: opacity .35s, transform .55s cubic-bezier(.2, .8, .2, 1); }
+  .platform-cell:is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--teal); }
+  .platform-cell:is(:hover, :focus-within)::before { transform: none; }
+  .platform-cell:is(:hover, :focus-within) .platform-detail { opacity: 1; transform: none; }
+  .platform-cell.is-in:is(:hover, :focus-within) .platform-scene { transform: translate(-50%, -66%) scale(.76); }
+}
+@media (hover: none) and (min-width: 761px) {
+  .platform-cell { height: 620px; }
+  .platform-cell.is-in .platform-scene { transform: translate(-50%, -68%) scale(.9); }
+}
+@media (max-width: 760px) {
+  .platform-heading { grid-template-columns: 1fr; gap: 24px; }
+  .platform-grid { grid-template-columns: 1fr; }
+  .platform-cell { height: auto; }
+  .platform-scene { position: static; display: block; width: 100%; margin: 14px 0 20px; transform: translateY(18px); }
+  .platform-cell.is-in .platform-scene { transform: none; }
+  .platform-detail { position: static; padding: 0; }
+  .platform-detail > p { font-size: 17px; }
+  .platform-chips > * { min-height: 44px; }
+  .platform-cell header { flex-wrap: wrap; gap: 4px 12px; }
+  .platform-scene .label { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .platform-scene, .platform-detail, .platform-cell::before { transition: none; }
+}

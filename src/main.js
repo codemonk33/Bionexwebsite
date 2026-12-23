@@ -4,7 +4,11 @@ import { arrow, diagonalArrow, brandMark, icon, audiences } from './data.js';
 import { initMotion } from './motion.js';
 import { initBackgroundVideo } from './background-video.js';
 import { initFilm } from './film.js';
-import { initStory } from './story.js';
+import { initStory, storyMarkup } from './story.js';
+import { platformMarkup, initPlatform } from './platform.js';
+import { footerMarkup, initDialog, initFooter } from './footer.js';
+import { roles, teams } from './roles.js';
+import { offers, offerMarkup, initOffer } from './offer.js';
 
 const searchIcon =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>';
@@ -114,10 +118,12 @@ app.innerHTML = `
   <nav id="main-menu" class="main-menu" aria-label="Main navigation" hidden>
     <div class="menu-inner wrap">
       ${[
+        ['Products', 'products'],
         ['Our vision', 'vision'],
         ['The ecosystem', 'ecosystem'],
         ['Our intelligence', 'intelligence'],
         ['Perspectives', 'perspectives'],
+        ['Careers', 'careers'],
         ['Let’s connect', 'contact'],
       ]
         .map(([name, id]) => `<a href="#${id}">${name}${diagonalArrow}</a>`)
@@ -127,8 +133,7 @@ app.innerHTML = `
   <main id="main">
     <section class="hero" aria-label="BIONEX highlights" aria-roledescription="carousel">
       <div class="sky" aria-hidden="true">
-        <div class="portrait"><canvas id="particles"></canvas></div>
-        <canvas id="currents"></canvas>
+        <img class="hero-mark" src="/images/bionex-logo-transparent.png" alt="" width="1254" height="1254" fetchpriority="high">
       </div>
       <div class="hero-inner wrap">
         <div class="hero-content">
@@ -153,24 +158,8 @@ app.innerHTML = `
         </div>
       </div>
     </section>
-    <section class="story" id="our-approach" aria-labelledby="story-title">
-      <div class="story-pin">
-        <div class="story-top"><span>// THE BIONEX APPROACH</span><span class="story-count" aria-hidden="true">01 / 03</span></div>
-        <div class="story-layout">
-          <div class="story-copy">
-            <h2 id="story-title">Care is a<br>connected story.</h2>
-            <p>Follow how we bring the pieces together.</p>
-            <ol class="story-steps">
-              <li class="is-active"><span>01</span><div><strong>Connect</strong><p>Bring people and health information together.</p></div></li>
-              <li><span>02</span><div><strong>Understand</strong><p>Find meaning in the information around each person.</p></div></li>
-              <li><span>03</span><div><strong>Move forward</strong><p>Help everyone see the next step in care.</p></div></li>
-            </ol>
-          </div>
-          <div class="story-art" aria-hidden="true"><canvas class="story-canvas"></canvas><span class="story-caption">// CARE, CONNECTED</span></div>
-        </div>
-        <div class="story-progress" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
-    </section>
+    ${offerMarkup(chapter('What we offer'))}
+    ${storyMarkup}
     <section id="vision" class="vision">
       <div class="editorial wrap">
         ${chapter('Our vision')}
@@ -188,6 +177,7 @@ app.innerHTML = `
         <img class="vision-side right" src="/images/gallery-diagnostics.jpg" alt="" loading="lazy">
       </div>
     </section>
+    ${platformMarkup(chapter('The platform'))}
     <section class="ecosystem wrap pad" id="ecosystem" aria-labelledby="ecosystem-title">
       ${chapter('The ecosystem')}
       <div class="section-heading">
@@ -236,6 +226,26 @@ app.innerHTML = `
           .join('')}
       </div>
     </section>
+    <section id="careers" class="careers" aria-labelledby="careers-title">
+      <div class="wrap pad">
+        ${chapter('Careers')}
+        <div class="careers-layout">
+          <div class="careers-intro">
+            <h2 id="careers-title" data-reveal>Help people understand <em>their own health.</em></h2>
+            <p data-reveal>We’re hiring for ${roles.length} roles across engineering, machine learning, design and product.</p>
+            <a class="button primary" href="/careers.html">See all open roles ${arrow}</a>
+          </div>
+          <ul class="careers-list">
+            ${teams
+              .map((team) => {
+                const open = roles.filter((role) => role.team === team.id);
+                return `<li><a href="/careers.html#${team.id}"><strong>${team.name}</strong>${diagonalArrow}<p>${open.length} open ${open.length === 1 ? 'role' : 'roles'}</p></a></li>`;
+              })
+              .join('')}
+          </ul>
+        </div>
+      </div>
+    </section>
     <section id="contact" class="contact">
       <div class="wrap pad split">
         <div>
@@ -261,6 +271,7 @@ app.innerHTML = `
               <option>Healthcare partnership</option>
               <option>Technology collaboration</option>
               <option>Investment opportunities</option>
+              <option>Careers</option>
               <option>Learning about BIONEX</option>
               <option>Something else</option>
             </select>
@@ -277,29 +288,7 @@ app.innerHTML = `
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <div class="footer-lead" data-reveal>
-        <div class="footer-kicker"><span>// BIONEX</span><span>THE FUTURE OF CARE</span></div>
-        <h2>Better care starts<br><em>together.</em></h2>
-        <a class="footer-contact-link" href="#contact">[ Start a conversation ↗ ]</a>
-      </div>
-      <div class="footer-columns">
-        <div>${brand}<p>A healthier future, connected.</p></div>
-        <nav aria-label="Footer navigation">
-          <h3>Explore</h3>
-          <a href="#vision">Our vision</a><a href="#ecosystem">The ecosystem</a>
-          <a href="#intelligence">Our intelligence</a><a href="#perspectives">Perspectives</a><a href="#contact">Contact us</a>
-        </nav>
-        <nav aria-label="Healthcare communities">
-          <h3>Your connection</h3>
-          ${audiences.map((a) => `<button data-audience="${a.id}">${a.name}</button>`).join('')}
-        </nav>
-        <a class="round back-top" href="#hero-title" aria-label="Back to top">${arrow}</a>
-      </div>
-      <div class="footer-foot"><span>© ${new Date().getFullYear()} BIONEX</span><button class="privacy-button">Privacy & credits</button></div>
-    </div>
-  </footer>
+  ${footerMarkup()}
   <dialog id="film-dialog" aria-label="The BIONEX vision">
     <button class="dialog-close" aria-label="Close film">×</button>
     <div class="film-screen">
@@ -318,16 +307,9 @@ app.innerHTML = `
   </dialog>
   <dialog id="audience-dialog" class="audience-dialog" aria-labelledby="audience-detail-title"><button class="dialog-close" aria-label="Close ecosystem details">×</button><div id="audience-detail"></div></dialog>
   <dialog id="search-dialog" aria-labelledby="search-title"><button class="dialog-close" aria-label="Close search">×</button><span class="eyebrow">EXPLORE BIONEX</span><h2 id="search-title">What connects you?</h2><label class="dialog-search">${searchIcon}<input type="search" id="site-search" placeholder="Search the ecosystem, our vision…" aria-label="Search BIONEX" autocomplete="off"></label><div id="search-results" aria-live="polite"></div></dialog>
-  <dialog id="privacy-dialog" aria-labelledby="privacy-title"><button class="dialog-close" aria-label="Close privacy information">×</button><span class="eyebrow">YOUR PRIVACY</span><h2 id="privacy-title">A little clarity.</h2><p>This website introduces the BIONEX vision. It does not provide medical advice or patient services.</p><p>The introduction form prepares a text file on your device. It does not send or store your information on a server. BIONEX adds no analytics or tracking cookies to this website.</p><p>All fonts and media are served locally. The animated portrait adapts “Infinite, 3D Head Scan” by Lee Perry-Smith (<a href="/models/ATTRIBUTION.txt" target="_blank" rel="noopener">CC BY 3.0 and source credits</a>). Photography and film credits are available for the <a href="/images/CREDITS.md">images</a> and <a href="/video/CREDITS.md">videos</a>.</p></dialog>
   <dialog id="intro-dialog" aria-labelledby="intro-title"><button class="dialog-close" aria-label="Close introduction preview">×</button><span class="eyebrow">YOUR NEXT CONNECTION</span><h2 id="intro-title">Your introduction,<br>ready to go.</h2><p>Review and download your introduction. This preview doesn’t send messages yet; your information stays in your browser.</p><pre id="intro-preview"></pre><button id="download-intro" class="button">Download introduction ${arrow}</button></dialog>
 `;
 const menu = document.querySelector('#main-menu');
-document.querySelector('.back-top').addEventListener('click', (event) => {
-  event.preventDefault();
-  document.querySelector('.header .brand').focus({ preventScroll: true });
-  history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo({ top: 0 });
-});
 const menuToggle = document.querySelector('.menu-toggle');
 let megaOpen = false;
 let megaNavigation;
@@ -402,6 +384,10 @@ document
   .querySelectorAll('[data-audience]')
   .forEach((button) => button.addEventListener('click', () => showAudience(button.dataset.audience)));
 
+// Footer links on other pages arrive here with a community to open.
+const chosenAudience = new URLSearchParams(location.search).get('audience');
+if (chosenAudience) showAudience(chosenAudience);
+
 const normalize = (value) => value.toLowerCase().trim();
 function filterCards(query) {
   const q = normalize(query);
@@ -422,6 +408,9 @@ document
   .addEventListener('input', (event) => filterCards(event.target.value));
 const searchPages = [
   { name: 'Perspectives', text: 'Ideas for better care', href: '#perspectives' },
+  { name: 'Products', text: offers.map((offer) => offer.name).join(', '), href: '#products' },
+  { name: 'Careers', text: `${roles.length} open roles`, keywords: `jobs hiring ${roles.map((role) => role.title).join(' ')}`, href: '/careers.html' },
+  { name: 'The platform', text: 'Hemolens, Record, Pathway, and Circle', href: '#platform' },
   { name: 'The ecosystem', text: 'Six healthcare communities', href: '#ecosystem' },
   { name: 'Our vision', text: 'Connected healthcare and the BIONEX mission', href: '#vision' },
   {
@@ -479,23 +468,8 @@ document.querySelector('.search-toggle').addEventListener('click', () => {
 document
   .querySelector('#site-search')
   .addEventListener('input', (event) => renderSearch(event.target.value));
-document
-  .querySelector('.privacy-button')
-  .addEventListener('click', () => document.querySelector('#privacy-dialog').showModal());
-document.querySelectorAll('dialog').forEach((dialog) => {
-  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (
-      event.clientX < r.left ||
-      event.clientX > r.right ||
-      event.clientY < r.top ||
-      event.clientY > r.bottom
-    )
-      dialog.close();
-  });
-});
+initFooter(app);
+document.querySelectorAll('dialog:not(#privacy-dialog)').forEach(initDialog);
 document.querySelectorAll('.intelligence-features details').forEach((detail) =>
   detail.addEventListener('toggle', () => {
     if (detail.open)
@@ -505,6 +479,13 @@ document.querySelectorAll('.intelligence-features details').forEach((detail) =>
     document.dispatchEvent(new Event('bionex:layout'));
   }),
 );
+
+// Apply links on the careers page arrive here with the role already chosen.
+const chosenRole = roles.find((role) => role.id === new URLSearchParams(location.search).get('role'));
+if (chosenRole) {
+  document.querySelector('#interest').value = 'Careers';
+  document.querySelector('#message').value = `Role: ${chosenRole.title}\n`;
+}
 
 let introduction = '';
 document.querySelector('#contact-form').addEventListener('submit', (event) => {
@@ -551,7 +532,9 @@ document.querySelectorAll('[data-article]').forEach((button) =>
 initFilm({ play, pause });
 const disposeVideo = initBackgroundVideo(app);
 const motion = initMotion(app);
-initStory(app);
+const disposeStory = initStory(app);
+initOffer(app);
+const disposePlatform = initPlatform(app);
 
 let paused = false;
 const controls = document.querySelectorAll('.ambient');
@@ -580,7 +563,7 @@ function changeSlide(direction) {
   hero.querySelector('.primary').href = topic.href;
   hero.querySelector('#number').textContent = '0' + (current + 1);
   hero.querySelector('.meter i').style.transform = `translateX(${current * 100}%)`;
-  motion.slide(current);
+  motion.slide();
 }
 hero.querySelector('.prev').addEventListener('click', () => changeSlide(-1));
 hero.querySelector('.next').addEventListener('click', () => changeSlide(1));
@@ -607,4 +590,6 @@ if (import.meta.hot)
     desktopNavigation.removeEventListener('change', closeMenuOnDesktop);
     disposeVideo();
     motion.dispose();
+    disposePlatform();
+    disposeStory();
   });

@@ -1,6 +1,6 @@
 # BIONEX
 
-A responsive, single-page site for the BIONEX healthcare ecosystem. The opening scene samples the BIONEX logo into an animated point cloud, alongside original procedural graphics and a manual carousel. No remote fonts or media are required.
+A responsive, single-page site for the BIONEX healthcare ecosystem. The opening scene pairs the BIONEX logo with a manual carousel, followed by original procedural graphics. No remote fonts or media are required.
 
 ## Run
 
@@ -20,7 +20,7 @@ Deploy the contents of `dist/` at the root of a static host. Use a web server fo
 
 ## Interactions
 
-- Use the slide arrows or swipe across the hero to move between the BIONEX logo, double helix and six-lobed orbit. Pointer movement and scrolling affect the artwork.
+- Use the slide arrows or swipe across the hero to move between the three introductions.
 - Pause and resume motion with the controls on the hero and background videos. Reduced motion disables the page animations, and the slides remain selectable. The two background clips use posters when data saving is enabled.
 - The Watch film button plays a silent, captioned 16-second sequence from the two local clips. It supports seeking, pausing and replay.
 - The search dialog covers page sections and all six care profiles. A second filter narrows the ecosystem section. Each profile and Perspective opens in a native dialog.
@@ -30,7 +30,12 @@ Deploy the contents of `dist/` at the root of a static host. Use a web server fo
 
 - `src/main.js` contains the page, slide copy, articles, search, dialogs and form. `src/data.js` contains the care profiles, icons and brand mark.
 - `src/style.css` controls the layout, typography and responsive breakpoints. The desktop navigation is in `src/mega-navigation.js` and `src/mega-navigation.css`.
-- `src/motion.js` coordinates GSAP, scroll transitions, the animation loop and visibility handling. `src/particles.js` projects and lights the particle shapes. `src/scene.js` draws the scene, using `src/scene-worker.js` when browser support permits.
+- `src/motion.js` coordinates GSAP reveals and scroll transitions.
+- `src/offer.js` and `src/offer.css` hold the Hemolens product list and its drawn previews.
+- `src/footer.js` holds the footer and privacy dialog shared by every page.
+- `careers.html` is a separate page built by `src/careers.js` and `src/careers.css`. Edit the open roles, their locations and the application email in `src/roles.js`. Until an email is set, Apply opens the contact form, which does not send anything.
+- `src/story.js` and `src/story.css` build the scroll-driven "connected story": a phone showing Hemolens with sample data. `src/iso.js` holds the block drawing helpers.
+- `src/platform.js` and `src/platform.css` hold the four product cards and their looping isometric scenes.
 - `src/background-video.js` handles ambient playback. `src/film.js` controls the standalone film.
 - The prepared model is checked in. Run `npm run prepare:portrait` to regenerate `public/models/profile.bin` after changing the source mesh or sampling logic.
 

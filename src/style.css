@@ -1850,62 +1850,6 @@ footer nav a, footer nav button { font-size: 20px; }
   footer nav a, footer nav button { font-size: 18px; }
 }
 
-/* Scroll-driven BIONEX story */
-.particle-trail { display: none; }
-.story { position: relative; height: 360svh; background: #eeece7; color: #111114; }
-.story-pin {
-  position: sticky; top: 0; height: 100svh; min-height: 620px;
-  overflow: hidden; padding: calc(var(--header-height) + 24px) var(--gutter) 28px;
-  display: flex; flex-direction: column;
-  background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(8.333% - 1px), rgba(20,20,20,.055) calc(8.333% - 1px), rgba(20,20,20,.055) 8.333%);
-}
-.story-top { display: flex; justify-content: space-between; gap: 20px; color: #273cff; font: 13px/1.4 var(--mono); letter-spacing: .08em; }
-.story-count { color: #111114; }
-.story-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, .9fr) minmax(0, 1.4fr); gap: 4vw; align-items: center; }
-.story-copy h2 { font-size: clamp(42px, 4.5vw, 72px); line-height: 1; letter-spacing: -.055em; font-weight: 600; }
-.story-copy > p { margin: 20px 0 32px; font-size: clamp(18px, 1.5vw, 22px); color: #555650; }
-.story-steps { list-style: none; padding: 0; margin: 0; max-width: 520px; }
-.story-steps li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 17px 0; border-top: 1px solid #d5d2cc; color: #777; transition: color .35s; }
-.story-steps li > span { padding-top: 7px; font: 13px var(--mono); }
-.story-steps strong { display: block; font-size: clamp(23px, 2vw, 32px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
-.story-steps p { max-height: 0; opacity: 0; overflow: hidden; margin: 0; font-size: 16px; line-height: 1.45; transition: max-height .4s ease, opacity .4s ease, margin .4s ease; }
-.story-steps li.is-active { color: #111114; }
-.story-steps li.is-active > span { color: #273cff; }
-.story-steps li.is-active p { max-height: 80px; opacity: 1; margin-top: 10px; }
-.story-art { min-width: 0; height: min(65vh, 640px); position: relative; }
-.story-canvas { width: 100%; height: 100%; display: block; }
-.story-caption { position: absolute; left: 0; bottom: 0; font: 12px var(--mono); letter-spacing: .08em; color: #666; }
-.story-progress { display: flex; gap: 6px; }
-.story-progress i { display: block; flex: 1; height: 3px; background: linear-gradient(to right, #273cff var(--fill, 0%), #d5d2cc var(--fill, 0%)); }
-@media (max-width: 760px) {
-  .story { height: 300svh; }
-  .story-pin { min-height: 0; padding: calc(var(--header-height) + 20px) 6vw 22px; }
-  .story-top { font-size: 11px; }
-  .story-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(130px, 1fr); gap: 8px; align-items: stretch; padding-top: 22px; }
-  .story-copy h2 { font-size: clamp(35px, 9vw, 52px); }
-  .story-copy > p { font-size: 16px; margin: 12px 0 18px; }
-  .story-steps li { grid-template-columns: 36px 1fr; padding: 10px 0; }
-  .story-steps strong { font-size: 21px; }
-  .story-steps p { font-size: 14px; }
-  .story-steps li.is-active p { margin-top: 5px; }
-  .story-art { height: 100%; min-height: 130px; }
-  .story-caption { font-size: 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .story { height: auto; }
-  .story-pin { position: relative; height: auto; min-height: 0; padding-block: 100px 60px; }
-  .story-layout { min-height: 520px; }
-  .story-steps p { max-height: none; opacity: 1; margin-top: 6px; }
-  .story-progress { display: none; }
-}
-@media (max-height: 700px) and (min-width: 761px) {
-  .story-pin { min-height: 0; }
-  .story-copy h2 { font-size: 40px; }
-  .story-copy > p { margin: 12px 0 18px; }
-  .story-steps li { padding: 10px 0; }
-  .story-steps strong { font-size: 24px; }
-}
-
 /* Clear, high-contrast navigation states. */
 .header .nav-trigger { padding-inline: 12px; transition: color .2s, background-color .2s; }
 .header .nav-trigger:hover,
@@ -1927,3 +1871,9 @@ footer nav a, footer nav button { font-size: 20px; }
 .header .header-cta svg { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .header .header-cta:hover svg,
 .header .header-cta:focus-visible svg { transform: translate(4px, -4px); }
+
+/* The BIONEX mark, shown plainly in the opening scene. */
+.hero-mark { position: absolute; top: 50%; left: 76%; width: min(40vw, 66svh); height: auto; transform: translate(-50%, -50%); }
+@media (max-width: 760px) {
+  .hero-mark { top: auto; bottom: 110px; left: 50%; width: min(68vw, 270px); transform: translateX(-50%); }
+}
